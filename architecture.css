@@ -139,7 +139,9 @@ h1, h2, h3 {
 .split span { display:block; }
 .split span + span { margin-left:.57em; color:var(--blue); }
 .interior-notes > p { align-self:center; font-size:clamp(16px,1.42vw,24px); max-width:32ch; }
-.scene-ribbon { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
+.scene-ribbon { position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; }
+/* Keep copy and the first two photos above the ribbon. The last photo sits below it. */
+.interior-notes, .guide-copy, .guide-site .guide-photo, .guide-guests .guide-photo { position:relative; z-index:2; }
 .scene-ribbon path { fill:none; stroke:var(--blue); stroke-width:clamp(9px,.83vw,14px); stroke-linecap:round; }
 .scene-ribbon path { visibility:hidden; }
 .guide-step {
