@@ -37,21 +37,35 @@ function shapeRibbon() {
 
   ribbon.setAttribute('viewBox', '0 0 ' + width + ' ' + section.offsetHeight);
   sweepOffsets[0] = intro.offsetTop + heading.offsetHeight + Math.max(26, width * .022);
-  for (let index = 1; index < paths.length; index++) {
-    const photo = steps[index].querySelector('.guide-photo');
-    sweepOffsets[index] = steps[index].offsetTop + photo.offsetTop - y(150);
-  }
-  const lastStep = steps.at(-1);
-  const equipmentCopy = lastStep.querySelector('.guide-copy');
-  // The right side of the contour sits lower than the start of the loop.
-  const copyBottom = lastStep.offsetTop + equipmentCopy.offsetTop + equipmentCopy.offsetHeight;
-  sweepOffsets[paths.length - 1] = Math.max(sweepOffsets.at(-1), copyBottom - y(125));
-  paths.forEach((path, index) => {
-    path.setAttribute('d', contour);
-    path.setAttribute('transform', index === 1
-      ? `translate(${width} ${sweepOffsets[index]}) scale(-1 1)`
-      : `translate(0 ${sweepOffsets[index]})`);
-  });
+  const previousStep = steps[1];
+  const previousPhoto = previousStep.querySelector('.guide-photo');
+  const previousCopy = previousStep.querySelector('.guide-copy');
+  sweepOffsets[1] = previousStep.offsetTop + previousPhoto.offsetTop - y(150);
+
+  const lastStep = steps[2];
+  const lastPhoto = lastStep.querySelector('.guide-photo');
+  const lastCopy = lastStep.querySelector('.guide-copy');
+  const gapStart = previousStep.offsetTop + Math.max(
+    previousPhoto.offsetTop + previousPhoto.offsetHeight,
+    previousCopy.offsetTop + previousCopy.offsetHeight
+  );
+  const gapEnd = lastStep.offsetTop + Math.min(lastPhoto.offsetTop, lastCopy.offsetTop);
+
+  paths.forEach(path => path.setAttribute('d', contour));
+  paths[0].setAttribute('transform', `translate(0 ${sweepOffsets[0]})`);
+  paths[1].setAttribute('transform', `translate(${width} ${sweepOffsets[1]}) scale(-1 1)`);
+
+  // Fit the same curve between the two cards without stretching the loop.
+  const closingSweep = paths[2];
+  const bounds = closingSweep.getBBox();
+  const gap = Math.max(0, gapEnd - gapStart);
+  const clearance = Math.min(y(18), gap / 4);
+  const fit = clamp((gap - 2 * clearance) / bounds.height);
+  const left = (width - bounds.width * fit) / 2;
+  const top = gapStart + (gap - bounds.height * fit) / 2;
+  sweepOffsets[2] = top;
+  closingSweep.setAttribute('transform',
+    `translate(${left - bounds.x * fit} ${top - bounds.y * fit}) scale(${fit})`);
   schedule();
 }
 
