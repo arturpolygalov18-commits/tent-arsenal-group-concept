@@ -12,7 +12,7 @@
   unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
 }
 
-:root { --card-radius:clamp(20px,2vw,36px); --paper: #fff; --ink: #131416; --blue: #0936b3; --orange: #b8431e; --blue-hover: #072b91; }
+:root { --card-radius:clamp(20px,2vw,36px); --paper: #fff; --ink: #131416; --blue: #0936b3; --blue-hover: #072b91; }
 h1, h2, h3 {
   font-family: Oswald, "Arial Narrow", sans-serif;
   text-transform: uppercase;
@@ -100,9 +100,8 @@ h1, h2, h3 {
   display:flex; flex-direction:column; align-items:flex-start; position:relative;
   padding:clamp(13px,1.6vw,28px); background:#e9e9e7;color:var(--ink);
 }
-.gallery a:nth-of-type(2) .tile-copy { background:var(--orange); color:white; }
 .gallery a:nth-of-type(3) .tile-copy { background:var(--ink);color:white; }
-.gallery a:nth-of-type(4) .tile-copy { background:var(--blue);color:white; }
+.gallery a:is(:nth-of-type(2), :nth-of-type(4)) .tile-copy { background:var(--blue); color:white; }
 .gallery h3 { margin:0; font-size:clamp(22px,2.65vw,48px); overflow-wrap:break-word; }
 .gallery p:not(.gallery-intro) { margin-top:auto; color:inherit; line-height:1.32; font-size:clamp(13px,1.1vw,18px); }
 .tile-cta { position:relative; display:inline-flex; align-items:center; gap:9px; margin-top:12px; font-size:12px; font-weight:800; }
